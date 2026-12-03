@@ -1,0 +1,91 @@
+{
+  "title": "Telegram limits 2026",
+  "about": "Telegram does not publish a daily limit for messages, invites, comments or reactions. This file keeps three kinds of numbers apart: figures published by Telegram, working estimates from the community, and defaults or ceilings of the TeleTraff panel.",
+  "source_page": "https://teletraff.com/ru/telegram-limits",
+  "source_page_checked_against_sources": "2026-10-20",
+  "reviewed_against_source_page": "2026-12-03",
+  "license": "CC BY 4.0",
+  "telegram_published": {
+    "account": {
+      "channels_and_supergroups_joined_total": { "without_premium": 500, "with_premium": 1000, "unit": "total, not per day", "source_url": "https://core.telegram.org/api/config" },
+      "chat_folders": { "without_premium": 10, "with_premium": 30 },
+      "pinned_chats": { "without_premium": 5, "with_premium": 10 },
+      "groups_and_channels_created_per_day": { "without_premium": 50, "with_premium": 50 },
+      "username_length": { "without_premium": "5-32", "with_premium": "5-32", "unit": "characters" },
+      "bio_length": { "without_premium": 70, "with_premium": 140, "unit": "characters" },
+      "first_and_last_name_length": { "without_premium": 64, "with_premium": 64, "unit": "characters each" }
+    },
+    "groups_and_channels": {
+      "group_members": { "without_premium": 200000, "with_premium": 200000 },
+      "admins": { "without_premium": 50, "with_premium": 50 },
+      "bots_in_group": { "without_premium": 20, "with_premium": 20 },
+      "visible_member_list_of_large_chat": { "without_premium": 10000, "with_premium": 10000 },
+      "mentions_per_message": { "without_premium": 50, "with_premium": 50, "note": "only the first 5 mentioned get a notification" },
+      "group_title_and_description_length": { "without_premium": 255, "with_premium": 255, "unit": "characters" }
+    },
+    "messages_and_files": {
+      "message_text_length": { "without_premium": 4096, "with_premium": 4096, "unit": "characters" },
+      "media_caption_length": { "without_premium": 1024, "with_premium": 4096, "unit": "characters" },
+      "file_size_gb": { "without_premium": 2, "with_premium": 4 },
+      "scheduled_messages": { "without_premium": "up to 100 per chat, up to 365 days ahead", "with_premium": "up to 100 per chat, up to 365 days ahead" },
+      "edit_window_hours": { "without_premium": 48, "with_premium": 48 }
+    },
+    "bot_api": {
+      "messages_to_one_chat": "about 1 per second",
+      "messages_to_one_group": "up to 20 per minute",
+      "broadcast_to_different_users": "about 30 per second, more only with paid broadcast",
+      "source_url": "https://core.telegram.org/bots/faq"
+    }
+  },
+  "community_working_estimates_per_day": {
+    "note": "Summary of open guides of automation services, account sellers and forums, 2025-2026. Not Telegram data. Where sources differ, the cautious bound is taken.",
+    "new_account_means": "younger than 30 days",
+    "cold_direct_messages": { "new": "5-10", "warmed": "25-50", "note": "Replies to incoming messages do not count. Acquaintances can get many times more." },
+    "group_invites": { "new": "2-3", "warmed": "5-10", "note": "New accounts start at 2-3 per day, then +2 each week. Direct 5-10, via an admin up to 15. After PEER_FLOOD take a step back." },
+    "joins_to_channels_and_chats": { "new": "1-5", "warmed": "20-40", "note": "No more than 500 per account in total, 1000 with Premium." },
+    "comments_under_posts": { "new": "10-20", "warmed": "20-50", "note": "Figures of 300+ per day appear in ads but practitioners do not confirm them." },
+    "chat_messages": { "new": "10-20", "warmed": "20-50", "note": "Behaves like comments: pace and varied text matter more than volume." },
+    "reactions_to_posts": { "new": "50-100", "warmed": "250-500", "note": "For stories about 60 reactions per hour of one type." }
+  },
+  "cold_dm_ceiling_by_account_age": [
+    { "account_age": "up to 3 days", "messages_per_day": 8 },
+    { "account_age": "up to 7 days", "messages_per_day": 15 },
+    { "account_age": "up to 14 days", "messages_per_day": 25 },
+    { "account_age": "up to 30 days", "messages_per_day": 35 },
+    { "account_age": "up to 90 days", "messages_per_day": 50 },
+    { "account_age": "over 90 days", "messages_per_day": 80 }
+  ],
+  "teletraff_panel": {
+    "note": "Rules of the TeleTraff service, not Telegram. Telegram may restrict an account earlier.",
+    "public_api_cold_messages_per_account": {
+      "careful_default": { "per_hour": 5, "per_day": 20, "pause_seconds": "90-113" },
+      "balanced": { "per_hour": 10, "per_day": 40, "pause_seconds": "45-56" },
+      "fast": { "per_hour": 20, "per_day": 80, "pause_seconds": "20-24" },
+      "replies": "go out within seconds and do not use the cap"
+    },
+    "panel_mailing_pause_between_two_messages_seconds": { "careful": "90-113", "normal": "45-56", "fast": "20-24", "daily_cap": "none, volume is set by pauses and your own settings" },
+    "inviter_per_account_per_day": { "default": "set by the user", "ceiling": 500 },
+    "warmup_channel_joins_per_account_per_day": { "ceiling": 6 },
+    "warmup_all_actions_per_account_per_day": { "default": 8, "can_be_raised_to": 20 }
+  },
+  "telegram_errors": {
+    "FLOOD_WAIT": "Wait the stated number of seconds, usually from a minute to several hours. Repeating earlier makes the pause longer.",
+    "PEER_FLOOD": "The account wrote to or invited too many people. Stop that work for a day.",
+    "USER_PRIVACY_RESTRICTED": "The person forbade being invited. A pause will not help, it is their setting.",
+    "FROZEN_METHOD_INVALID": "The account is frozen. Repeating is useless, an appeal is needed."
+  },
+  "warmup_by_day": [
+    { "day": "1-2", "do": "one action per day: photo, bio, name" },
+    { "day": "3", "do": "join 1-2 chats" },
+    { "day": "4", "do": "one message" },
+    { "day": "5", "do": "one more chat, a like or a comment" },
+    { "day": "6-7", "do": "up to 10-15 actions per day, sessions of 2-5 minutes" },
+    { "day": "10-14", "do": "full warm-up before mailing or inviting; 48 hours without work after changing name or avatar" }
+  ],
+  "proxy_rules": [
+    "Keep up to three accounts per proxy, five is the limit.",
+    "IP country matches the number's country.",
+    "Mobile proxies are best for warm-up and inviting, residential for mailing, datacenter only for parsing.",
+    "A fixed address, or a change no more often than once per 10-60 minutes."
+  ]
+}
